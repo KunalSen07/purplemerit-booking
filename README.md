@@ -2,7 +2,9 @@
 
 A Next.js build of the supplied Figma design: creator sign-in, profile setup, website preview, call bookings and availability. All 44 Figma frames are built and each has a screenshot test against its Figma export.
 
-**Live demo:** _add the Vercel link here_
+**Live demo:** https://purplemerit-booking-seven.vercel.app (log in with `aanya@example.com` / `Creator@123`)
+
+**Code:** https://github.com/KunalSen07/purplemerit-booking
 
 ## Run
 
