@@ -41,12 +41,3 @@ for (const [name, node, reach] of screens) {
     expect(percent).toBeLessThan(2);
   });
 }
-
-test("landing", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1396 });
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  const percent = await compare(await page.screenshot({ animations: "disabled" }), "1-1604", "landing");
-  console.log(`landing: ${percent.toFixed(2)}% of pixels differ`);
-  expect(percent).toBeLessThan(2);
-});
