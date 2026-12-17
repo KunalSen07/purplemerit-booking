@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Values taken from the Figma file */
+@theme inline {
+  --color-ink: #18171d;
+  --color-heading: #353241;
+  --color-body: #5f5f69;
+  --color-muted: #6c6c77;
+  --color-line: #e2e0e6;
+  --color-hairline: #f0eeeb;
+  --color-disabled: #e5e5e8;
+  --color-disabled-text: #a6a6ad;
+  --color-busy: #8a8a94;
+  --color-chip: #f1f0ec;
+  --color-soft: #fafaf8;
+  --color-danger: #db332e;
+  --color-accent: #592eff;
+  --font-sans: var(--font-geist);
+  --font-inter: var(--font-inter-face);
+}
+
+body {
+  color: var(--color-heading);
+  background: #fff;
+  font-family: var(--font-geist), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
