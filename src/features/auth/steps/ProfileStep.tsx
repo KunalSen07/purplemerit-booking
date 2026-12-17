@@ -109,7 +109,7 @@ export function ProfileStep({ onDone }: { onDone: () => void }) {
         type="submit"
         variant={saved && !usernameError ? "accent" : "primary"}
         disabled={!complete || busy}
-        className={cn("w-full font-medium", photoProblem && "bg-busy")}
+        className={cn("w-full font-medium", photoProblem && "bg-busy!")}
       >
         Continue
       </Button>

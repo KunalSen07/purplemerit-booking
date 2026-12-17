@@ -43,3 +43,8 @@ next-env.d.ts
 # tests
 /test-results*
 /playwright-report
+
+# local AI working notes (not part of the submission)
+CLAUDE.md
+AGENTS.md
+/docs/

@@ -3,13 +3,21 @@ import path from "node:path";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 
+export type Region = { x: number; y: number; width: number; height: number };
+
 /** Percent of pixels that differ from the Figma picture. Writes design | build | diff side by side. */
-export async function compare(shot: Buffer, node: string, name: string) {
+export async function compare(shot: Buffer, node: string, name: string, region?: Region) {
   const design = PNG.sync.read(fs.readFileSync(path.resolve(__dirname, `../../../design-data/screens/${node}.png`)));
-  const actual = PNG.sync.read(shot);
-  const { width, height } = actual;
-  const expected = new PNG({ width, height });
-  PNG.bitblt(design, expected, 0, 0, Math.min(width, design.width), Math.min(height, design.height), 0, 0);
+  const full = PNG.sync.read(shot);
+  const r = region ?? { x: 0, y: 0, width: full.width, height: full.height };
+  const { width, height } = r;
+  const crop = (source: PNG) => {
+    const out = new PNG({ width, height });
+    PNG.bitblt(source, out, r.x, r.y, Math.min(width, source.width - r.x), Math.min(height, source.height - r.y), 0, 0);
+    return out;
+  };
+  const expected = crop(design);
+  const actual = crop(full);
   const diff = new PNG({ width, height });
   const count = pixelmatch(expected.data, actual.data, diff.data, width, height, { threshold: 0.1 });
 

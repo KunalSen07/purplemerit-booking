@@ -15,7 +15,7 @@ export function OtpStep({ phone, dispatch }: { phone: string; dispatch: (a: Acti
   const [code, setCode] = useState("");
   const [left, setLeft] = useState(WAIT_SECONDS);
   const { error, setError, busy, submit } = useSubmit(async () => {
-    await postJson("/api/auth/otp-verify", { code });
+    await postJson("/api/auth/otp-verify", { phone, code });
     dispatch({ type: "verified" });
   });
   const resend = useSubmit(async () => {

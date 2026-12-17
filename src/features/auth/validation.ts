@@ -23,6 +23,7 @@ export const MESSAGES = {
   weakPassword: "Password must be 8+ characters and include a letter, a number, and a symbol.",
   wrongPassword: "Incorrect password. Try again or reset it.",
   wrongCode: "That code didn't match. Try again.",
+  accountExists: "An account with this email already exists. Log in instead.",
   usernameTaken: "This username is already taken.",
   usernameFormat: "Use 3-30 lowercase letters, numbers, dots or underscores.",
   photoRequired: "A profile photo is required.",

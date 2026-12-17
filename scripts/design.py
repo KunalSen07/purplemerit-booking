@@ -52,7 +52,7 @@ def show(n, origin, depth, limit):
     if n.get("visible", True) is False:
         return
     print(" " * depth + describe(n, origin))
-    if depth < limit and n["type"] not in ("VECTOR", "BOOLEAN_OPERATION"):
+    if depth < limit and n["type"] not in ("VECTOR", "BOOLEAN_OPERATION") and not n["name"].startswith("Icon/"):
         for c in n.get("children", []):
             show(c, origin, depth + 1, limit)
 

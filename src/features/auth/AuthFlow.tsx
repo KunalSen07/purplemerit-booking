@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { AuthLayout } from "./AuthLayout";
 import { Pinned } from "./Pinned";
 import { flowReducer, initialStep } from "./flow";
+import { nextPath } from "./nextPath";
 import { ProfileStep } from "./steps/ProfileStep";
 import { IdentifyStep } from "./steps/IdentifyStep";
 import { OtpStep } from "./steps/OtpStep";
@@ -24,7 +25,7 @@ export function AuthFlow() {
       {step.name === "identify" && step.method === "phone" && <IdentifyStep key="phone" method="phone" dispatch={dispatch} />}
       {step.name === "password" && (
         <Pinned top={step.isNew ? 267 : 251} className="max-w-[560px]">
-          <PasswordStep email={step.email} isNew={step.isNew} dispatch={dispatch} onSignedIn={() => router.push("/bookings")} />
+          <PasswordStep email={step.email} isNew={step.isNew} dispatch={dispatch} onSignedIn={() => router.push(nextPath(location.search, "/bookings"))} />
         </Pinned>
       )}
       {(step.name === "reset" || step.name === "inbox") && (
@@ -35,7 +36,7 @@ export function AuthFlow() {
       {step.name === "otp" && <OtpStep phone={step.phone} dispatch={dispatch} />}
       {step.name === "profile" && (
         <Pinned top={222} className="max-w-[440px]">
-          <ProfileStep onDone={() => router.push("/welcome")} />
+          <ProfileStep onDone={() => router.push(nextPath(location.search, "/welcome"))} />
         </Pinned>
       )}
     </AuthLayout>
