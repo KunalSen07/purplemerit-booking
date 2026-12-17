@@ -38,12 +38,14 @@ describe("protected pages", () => {
   it("sends a signed-out visitor to sign-in and remembers the page", () => {
     const response = proxy(get("/bookings?call=live"));
     expect(response.status).toBe(307);
-    expect(new URL(response.headers.get("location")!).search).toBe("?next=%2Fbookings%3Fcall%3Dlive");
+    const location = new URL(response.headers.get("location")!);
+    expect(location.pathname).toBe("/login");
+    expect(location.search).toBe("?next=%2Fbookings%3Fcall%3Dlive");
   });
   it("lets a signed-in visitor through and skips the sign-in page", () => {
     expect(proxy(get("/home", signedIn)).headers.get("location")).toBeNull();
-    expect(proxy(get("/", signedIn)).headers.get("location")).toBe(`${BASE}/home`);
-    expect(proxy(get("/")).headers.get("location")).toBeNull();
+    expect(proxy(get("/login", signedIn)).headers.get("location")).toBe(`${BASE}/home`);
+    expect(proxy(get("/login")).headers.get("location")).toBeNull();
   });
   it("treats an edited cookie as signed out", () => {
     expect(proxy(get("/home", { cookie: `${SESSION_COOKIE}=forged.token.value` })).status).toBe(307);

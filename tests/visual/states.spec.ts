@@ -51,22 +51,22 @@ type Screen = [name: string, node: string, path: string, height: number, reach: 
 const AVAIL = "/bookings/availability";
 
 const screens: Screen[] = [
-  ["sign-in-filled", "1-1770", "/", 960, (p) => p.getByRole("textbox", { name: "Email" }).fill("aanya@example.com")],
-  ["phone-filled", "1-1793", "/", 960, phone],
-  ["password-filled", "1-1809", "/", 960, async (p) => { await existing(p); await p.getByLabel("Enter your password", { exact: true }).fill("password"); }],
-  ["password-wrong", "1-2606", "/", 960, async (p) => { await existing(p); await p.getByLabel("Enter your password", { exact: true }).fill("password"); await click(p, "Log In"); await p.getByRole("alert").first().waitFor(); }],
-  ["new-filled", "1-1826", "/", 960, async (p) => { await fresh(p); await p.getByLabel("Create a password", { exact: true }).fill("Creator@123"); }],
-  ["new-weak", "1-2586", "/", 960, async (p) => { await fresh(p); await p.getByLabel("Create a password", { exact: true }).fill("weak123"); await p.keyboard.press("Enter"); }],
-  ["inbox", "1-2573", "/", 960, async (p) => { await existing(p); await click(p, "Forgot password?"); await click(p, "Send Reset Link"); await p.getByRole("button", { name: "Back to Log In" }).waitFor(); }],
-  ["otp-filled", "1-1863", "/", 960, (p) => otp(p, "482916")],
-  ["otp-wrong", "1-2626", "/", 960, async (p) => { await otp(p, "482916"); await click(p, "Verify"); await p.getByRole("alert").first().waitFor(); }],
-  ["profile-filled", "1-1842", "/", 960, (p) => profile(p)],
-  ["profile-photo", "1-1888", "/", 960, async (p) => { await profile(p); await photo(p); }],
-  ["username-taken", "1-2654", "/", 960, async (p) => { await profile(p); await photo(p); await click(p, "Continue"); await p.getByText("Try:").waitFor(); }],
-  ["photo-too-large", "1-1680", "/", 960, async (p) => { await profile(p); await p.getByLabel("Profile photo file").setInputFiles({ name: "big.png", mimeType: "image/png", buffer: Buffer.alloc(5 * 1024 * 1024 + 1) }); }],
-  ["photo-required", "1-1704", "/", 960, async (p) => { await profile(p); await click(p, "Continue"); }],
-  ["crop", "1-2506", "/", 960, async (p) => { await profile(p); await upload(p, "photo.png"); await p.getByRole("button", { name: "Save Photo" }).waitFor(); }],
-  ["upload-failed", "1-1728", "/", 960, async (p) => { await profile(p); await upload(p, "broken.png"); await p.getByRole("button", { name: "Try Again" }).waitFor(); }],
+  ["sign-in-filled", "1-1770", "/login", 960, (p) => p.getByRole("textbox", { name: "Email" }).fill("aanya@example.com")],
+  ["phone-filled", "1-1793", "/login", 960, phone],
+  ["password-filled", "1-1809", "/login", 960, async (p) => { await existing(p); await p.getByLabel("Enter your password", { exact: true }).fill("password"); }],
+  ["password-wrong", "1-2606", "/login", 960, async (p) => { await existing(p); await p.getByLabel("Enter your password", { exact: true }).fill("password"); await click(p, "Log In"); await p.getByRole("alert").first().waitFor(); }],
+  ["new-filled", "1-1826", "/login", 960, async (p) => { await fresh(p); await p.getByLabel("Create a password", { exact: true }).fill("Creator@123"); }],
+  ["new-weak", "1-2586", "/login", 960, async (p) => { await fresh(p); await p.getByLabel("Create a password", { exact: true }).fill("weak123"); await p.keyboard.press("Enter"); }],
+  ["inbox", "1-2573", "/login", 960, async (p) => { await existing(p); await click(p, "Forgot password?"); await click(p, "Send Reset Link"); await p.getByRole("button", { name: "Back to Log In" }).waitFor(); }],
+  ["otp-filled", "1-1863", "/login", 960, (p) => otp(p, "482916")],
+  ["otp-wrong", "1-2626", "/login", 960, async (p) => { await otp(p, "482916"); await click(p, "Verify"); await p.getByRole("alert").first().waitFor(); }],
+  ["profile-filled", "1-1842", "/login", 960, (p) => profile(p)],
+  ["profile-photo", "1-1888", "/login", 960, async (p) => { await profile(p); await photo(p); }],
+  ["username-taken", "1-2654", "/login", 960, async (p) => { await profile(p); await photo(p); await click(p, "Continue"); await p.getByText("Try:").waitFor(); }],
+  ["photo-too-large", "1-1680", "/login", 960, async (p) => { await profile(p); await p.getByLabel("Profile photo file").setInputFiles({ name: "big.png", mimeType: "image/png", buffer: Buffer.alloc(5 * 1024 * 1024 + 1) }); }],
+  ["photo-required", "1-1704", "/login", 960, async (p) => { await profile(p); await click(p, "Continue"); }],
+  ["crop", "1-2506", "/login", 960, async (p) => { await profile(p); await upload(p, "photo.png"); await p.getByRole("button", { name: "Save Photo" }).waitFor(); }],
+  ["upload-failed", "1-1728", "/login", 960, async (p) => { await profile(p); await upload(p, "broken.png"); await p.getByRole("button", { name: "Try Again" }).waitFor(); }],
   ["declined", "3-4414", "/bookings", 1024, async (p) => { await click(p, "Decline"); await click(p, "Decline request"); await p.getByRole("status").waitFor(); }],
   ["more-menu", "3-4941", "/bookings", 1024, (p) => click(p, "More options for Kabir Singh")],
   ["add-hours", "3-6140", AVAIL, 1024, async (p) => { await click(p, "Add hours on Monday"); await p.getByRole("button", { name: /^Start time/ }).click(); }],
@@ -78,7 +78,7 @@ const screens: Screen[] = [
 
 for (const [name, node, url, height, reach] of screens) {
   test(name, async ({ page }) => {
-    if (url !== "/") await signIn(page.context());
+    if (url !== "/login") await signIn(page.context());
     await page.setViewportSize({ width: 1440, height });
     await page.goto(url);
     await page.waitForLoadState("networkidle");

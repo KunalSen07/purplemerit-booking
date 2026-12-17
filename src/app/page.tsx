@@ -1,5 +1,5 @@
-import { AuthFlow } from "@/features/auth/AuthFlow";
+import { LandingScreen } from "@/features/landing/LandingScreen";
 
-export default function Home() {
-  return <AuthFlow />;
+export default function Page() {
+  return <LandingScreen />;
 }

@@ -23,7 +23,8 @@ const screens: Array<[string, string, (page: Page) => Promise<unknown>]> = [
     await p.getByRole("button", { name: "Send Code" }).click();
   }],
   ["profile", "1-1583", async (p) => {
-    await email(p, "new.creator@example.com");
+    // Signing up remembers the account, so use an email no other test uses.
+    await email(p, `profile.${Date.now()}@example.com`);
     await p.getByLabel("Create a password", { exact: true }).fill("Creator@123");
     await p.getByRole("button", { name: "Create Account" }).click();
   }],
@@ -31,7 +32,7 @@ const screens: Array<[string, string, (page: Page) => Promise<unknown>]> = [
 
 for (const [name, node, reach] of screens) {
   test(name, async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/login");
     await reach(page);
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
@@ -40,3 +41,12 @@ for (const [name, node, reach] of screens) {
     expect(percent).toBeLessThan(2);
   });
 }
+
+test("landing", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1396 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const percent = await compare(await page.screenshot({ animations: "disabled" }), "1-1604", "landing");
+  console.log(`landing: ${percent.toFixed(2)}% of pixels differ`);
+  expect(percent).toBeLessThan(2);
+});

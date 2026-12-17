@@ -1,6 +1,6 @@
 # Creators.app: login and bookings
 
-A Next.js build of the supplied Figma design: creator sign-in, profile setup, website preview, call bookings and availability. All 44 Figma frames are built and each has a screenshot test against its Figma export.
+A Next.js build of the supplied Figma design: landing page, creator sign-in, profile setup, website preview, call bookings and availability. All 45 Figma frames are built and each has a screenshot test against its Figma export.
 
 **Live demo:** https://purplemerit-booking-seven.vercel.app (log in with `aanya@example.com` / `Creator@123`)
 
@@ -31,7 +31,8 @@ Open http://localhost:3000.
 
 | Page | Signed out | Signed in |
 |---|---|---|
-| `/` sign-in | shown | goes to `/home` |
+| `/` landing page | shown | shown |
+| `/login` sign-in | shown | goes to `/home` |
 | `/home`, `/bookings`, `/bookings/availability`, `/welcome` | goes to sign-in, then back to the page | shown |
 | `POST /api/requests/:id`, `POST /api/availability` | `401` | allowed |
 
@@ -39,9 +40,9 @@ How it works:
 
 1. Logging in, creating an account or entering the right phone code sets a `session` cookie. It is `HttpOnly` (page scripts cannot read it), `SameSite=Lax`, `Secure` in production, and lasts 7 days.
 2. The cookie holds the user and an expiry, signed with HMAC-SHA256. A cookie that was edited or has expired counts as signed out. See `src/server/session.ts`.
-3. `src/proxy.ts` (the Next.js 16 name for middleware) checks the cookie before a page renders. It redirects to `/?next=<page>`, and after sign-in the app returns to that page. Only paths inside the app are accepted as `next`.
+3. `src/proxy.ts` (the Next.js 16 name for middleware) checks the cookie before a page renders. It redirects to `/login?next=<page>`, and after sign-in the app returns to that page. Only paths inside the app are accepted as `next`.
 4. The proxy is only a fast redirect. The API routes that change data check the session again themselves, as the Next.js authentication guide recommends.
-5. "Log out" is in the account menu at the bottom of the sidebar (click the name). It clears the cookie and the demo data, then returns to sign-in.
+5. "Log out" is in the account menu at the bottom of the sidebar (click the name). It clears the cookie and the demo data, then returns to the landing page.
 
 Accounts:
 
@@ -53,7 +54,9 @@ Accounts:
 
 ## Walkthrough
 
-**Login** (`/`). Opening any app page while signed out also lands here.
+**Landing** (`/`): the lo-fi landing page from the design. "Sign In", "Join as a Creator" and "Get Started" open sign-in; "Learn More" scrolls to the preview. The nav items are placeholders in the design and are not links.
+
+**Login** (`/login`). Opening any app page while signed out also lands here.
 1. Enter `aanya@example.com`, then the password, to sign in. "Forgot password" leads to the reset screens.
 2. Enter any other email to create an account: set a password, choose a username, add a photo and crop it.
 3. "Use Mobile Number" switches to phone sign-in with a 6-digit code.
@@ -105,7 +108,7 @@ tests/visual       screenshot comparison with the Figma frames, plus sign-in and
 
 ```bash
 npm run check        # types, lint, 33 unit tests, production build
-npm run test:visual  # 44 screenshots compared with the design, plus 2 access tests
+npm run test:visual  # 45 screenshots compared with the design, plus 3 access tests
 ```
 
 The unit tests cover the normal case, an edge case and a failure for each flow. For sessions that means a valid cookie, an expired one and a forged one. The visual tests compare against PNG exports of the Figma frames, kept in `../design-data/screens` outside this repository, so they run only where those exports exist.
@@ -120,5 +123,6 @@ On Vercel: import the repository and deploy; no build settings are needed. Add a
 - **Inconsistent frames.** Where frames disagree, the app keeps one consistent version: one frame draws the sign-in card lower than the others, one hides the statistic cards behind the ⋯ menu, and some availability frames leave out the barter card.
 - **Screens with no design.** Sidebar items without a design say "Coming soon" and are disabled. Pricing shows a placeholder.
 - **Additions.** The Home dashboard is an addition: the design has no frame for it.
+- **Call alerts.** The design notes say the "starts soon" and "call started" alerts appear on any dashboard page at the right time. With fixed demo data there is no real clock to trigger them, so they open from the direct links above.
 - **Visual only.** Google and Apple sign-in buttons look right but do nothing.
 - **Log out** has no design; it is a small menu above the account block in the sidebar.

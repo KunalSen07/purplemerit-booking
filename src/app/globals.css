@@ -20,6 +20,17 @@
   --font-manrope: var(--font-manrope-face);
   --color-panel: #f5f6f9;
   --color-faint: #8a8a96;
+  /* Grey scale of the lo-fi landing page (Figma 1:1604) */
+  --color-lofi-bar: #f5f5f5;
+  --color-lofi-page: #fafafa;
+  --color-lofi-block: #d9d9d9;
+  --color-lofi-logo: #bfbfbf;
+  --color-lofi-line: #b3b3b3;
+  --color-lofi-faint: #8c8c8c;
+  --color-lofi-text: #737373;
+  --color-lofi-button: #4d4d4d;
+  --color-lofi-heading: #333333;
+  --color-lofi-dark: #1e1e1e;
 }
 
 body {
